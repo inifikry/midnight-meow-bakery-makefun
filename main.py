@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The Midnight Meow Bakery - a cat secretly running a Christmas bakery.
 Drawn entirely programmatically with PIL. Writes /output/entry.png (1024x1024).
+Revision note: comment-only pass, artwork unchanged.
 """
 import math, os, random
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -230,6 +231,7 @@ def pawprint(x, y, s=1.0, col=(255, 255, 255, 190), ang=0):
         px, py = rot(dx, dy); circ(px, py, 5 * s, col)
 
 # ---------- THE CAT (centre, behind the counter) ----------
+# The baker himself: orange tabby, Santa hat, caught mid-shush.
 ORANGE, ORANGE_D, CREAM = (242, 150, 62), (198, 104, 36), (255, 236, 204)
 # tail curling up on the right, striped, tip flicking
 tail = [(648, 720), (716, 680), (742, 596), (724, 512), (676, 472)]
@@ -403,6 +405,7 @@ vd.ellipse([-220, -220, W + 220, H + 220], fill=255)
 vig = vig.filter(ImageFilter.GaussianBlur(160))
 img = Image.composite(img, Image.new("RGB", (W, H), (16, 20, 30)), vig)
 
+# Save the finished 1024x1024 scene.
 os.makedirs("/output", exist_ok=True)
 img.save("/output/entry.png", optimize=True)
 print("wrote /output/entry.png", img.size)
